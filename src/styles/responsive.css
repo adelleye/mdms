@@ -1,0 +1,261 @@
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 12px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-item:hover,
+  .transformer-card:hover,
+  .case-card:hover,
+  .upload-card:hover,
+  .report-card:hover {
+    transform: translateY(-2px);
+  }
+
+  .nav-item:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+  }
+
+  .primary-action:hover,
+  .row-action:hover {
+    background: linear-gradient(180deg, #0b2b50, #061a31);
+  }
+
+  .secondary-action:hover,
+  .icon-button:hover,
+  .header-select:hover,
+  .small-action:hover {
+    box-shadow:
+      inset 0 0 0 1px var(--line-strong),
+      0 8px 20px rgba(7, 23, 45, 0.08);
+  }
+
+  .data-table tbody tr:hover td {
+    background: rgba(245, 158, 11, 0.06);
+  }
+}
+
+@media (max-width: 1480px) {
+  .insight-grid {
+    grid-template-columns: repeat(2, minmax(360px, 1fr));
+  }
+
+  .funnel-panel {
+    grid-column: span 1;
+  }
+
+  .case-summary-panel {
+    grid-column: span 2;
+  }
+
+  .search-box {
+    display: none;
+  }
+}
+
+@media (max-width: 1180px) {
+  .sidebar {
+    position: fixed;
+    left: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateX(-104%);
+    transition: transform 220ms var(--ease-out);
+  }
+
+  .sidebar.is-open {
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(0);
+  }
+
+  .mobile-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-backdrop);
+    border: 0;
+    background: rgba(3, 11, 23, 0.48);
+  }
+
+  .mobile-menu {
+    display: inline-flex;
+  }
+
+  .top-header {
+    align-items: flex-start;
+  }
+
+  .header-controls {
+    flex-wrap: wrap;
+  }
+
+  .network-layout,
+  .cases-layout,
+  .settings-page {
+    grid-template-columns: 1fr;
+  }
+
+  .kpi-grid {
+    grid-template-columns: repeat(3, minmax(210px, 1fr));
+  }
+
+  .transformer-grid {
+    grid-template-columns: repeat(2, minmax(220px, 1fr));
+  }
+
+  .upload-grid,
+  .report-grid {
+    grid-template-columns: repeat(2, minmax(220px, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .top-header {
+    min-height: 82px;
+    padding: 16px;
+  }
+
+  .page-title-group h1 {
+    font-size: 31px;
+  }
+
+  .page-title-group p {
+    font-size: 13px;
+  }
+
+  .header-controls {
+    width: 100%;
+  }
+
+  .health-pill,
+  .header-select.compact,
+  .primary-action span {
+    display: none;
+  }
+
+  .page-stage {
+    padding: 16px 16px 72px;
+  }
+
+  .kpi-grid,
+  .insight-grid,
+  .upload-grid,
+  .report-grid,
+  .profile-grid,
+  .checklist-grid,
+  .settings-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .case-summary-panel {
+    grid-column: auto;
+  }
+
+  .funnel-wrap,
+  .case-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .leakage-callouts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .transformer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .zone-profile {
+    grid-template-columns: 1fr;
+  }
+
+  .reports-hero {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .reports-hero h2 {
+    font-size: 26px;
+  }
+}
+
+@media (max-width: 560px) {
+  .sidebar {
+    width: min(304px, 88vw);
+    flex-basis: min(304px, 88vw);
+  }
+
+  .top-header {
+    gap: 12px;
+  }
+
+  .page-title-group {
+    min-width: 0;
+  }
+
+  .header-select {
+    max-width: 190px;
+  }
+
+  .header-select span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .kpi-card {
+    min-height: 154px;
+  }
+
+  .panel {
+    padding: 14px;
+  }
+
+  .funnel-step {
+    min-height: 74px;
+  }
+
+  .leakage-callouts {
+    grid-template-columns: 1fr;
+  }
+
+  .bar-row {
+    grid-template-columns: 88px 1fr;
+  }
+
+  .bar-row b {
+    grid-column: 2;
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter,
+  .toast,
+  .sidebar,
+  .nav-item,
+  .transformer-card,
+  .case-card,
+  .tooltip,
+  .toggle-row i,
+  .toggle-row i::after {
+    animation: none;
+    transition: none;
+  }
+}

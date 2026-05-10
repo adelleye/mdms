@@ -1,0 +1,111 @@
+/* Field cases and report action polish */
+.case-board {
+  grid-auto-columns: initial;
+  grid-auto-flow: initial;
+  grid-template-columns: repeat(4, minmax(210px, 1fr));
+  align-items: start;
+  min-height: 0;
+}
+
+.cases-layout > *,
+.kanban-panel,
+.case-detail-panel {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.case-card {
+  align-content: start;
+  min-height: 154px;
+}
+
+.case-assignment-card,
+.resolution-card {
+  background: var(--surface-soft);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+
+.case-assignment-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(118px, 0.72fr) minmax(128px, auto);
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  border-radius: var(--radius);
+}
+
+.case-assignment-card span,
+.resolution-card span {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.case-assignment-card strong,
+.resolution-card strong {
+  display: block;
+  margin-top: 4px;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.case-assignment-card .status-badge {
+  width: max-content;
+  max-width: 100%;
+  min-height: 30px;
+  margin-top: 4px;
+  padding: 0 10px;
+  white-space: normal;
+}
+
+.resolution-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(126px, auto);
+  align-items: start;
+  gap: 14px;
+  padding: 14px;
+}
+
+.resolution-amount {
+  min-width: 126px;
+  text-align: right;
+}
+
+.reports-hero {
+  align-items: flex-end;
+}
+
+.reports-hero > div:first-child {
+  min-width: 0;
+}
+
+.report-actions {
+  justify-content: flex-end;
+  margin-left: auto;
+}
+
+@media (max-width: 980px) {
+  .case-board {
+    grid-template-columns: repeat(4, minmax(210px, 1fr));
+  }
+
+  .case-assignment-card,
+  .resolution-card {
+    grid-template-columns: 1fr;
+  }
+
+  .resolution-amount {
+    min-width: 0;
+    text-align: left;
+  }
+
+  .reports-hero {
+    align-items: stretch;
+  }
+
+  .report-actions {
+    justify-content: flex-start;
+    margin-left: 0;
+  }
+}
