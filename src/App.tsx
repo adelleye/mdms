@@ -35,7 +35,7 @@ function App() {
   const isTabletView = useMediaQuery(theme.breakpoints.between("sm", "lg"));
   const viewportClass = isPhoneView ? "is-phone-view" : isTabletView ? "is-tablet-view" : "is-desktop-view";
 
-  const [activePage, setActivePage] = useState<PageId>("Reports");
+  const [activePage, setActivePage] = useState<PageId>("Dashboard");
   const [selectedTransformerId, setSelectedTransformerId] = useState(transformers[0].id);
   const [cases, setCases] = useState<FieldCase[]>(fieldCases);
   const [selectedCaseId, setSelectedCaseId] = useState(fieldCases[0].id);
