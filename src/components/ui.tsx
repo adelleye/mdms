@@ -4,6 +4,7 @@ import {
   LucideIcon,
   X,
 } from "lucide-react";
+import type { ReactNode } from "react";
 import type { CaseStatus, RiskLevel } from "../types";
 import { formatNumber } from "../utils";
 
@@ -68,6 +69,34 @@ export function PanelTitle({ title, info }: { title: string; info: string }) {
     <div className="panel-title">
       <h2>{title}</h2>
       <InfoTip label={info} />
+    </div>
+  );
+}
+
+export function TableShellHeader({
+  title,
+  info,
+  meta,
+  children,
+}: {
+  title?: string;
+  info?: string;
+  meta?: ReactNode;
+  children: ReactNode;
+}) {
+  return (
+    <div className={`table-shell-head ${title ? "" : "is-toolbar-only"}`}>
+      {title ? (
+        <div className="table-shell-heading">
+          <PanelTitle title={title} info={info ?? title} />
+        </div>
+      ) : null}
+      <div className="table-controls">{children}</div>
+      {meta ? (
+        <div className="table-shell-meta" aria-label="Table summary">
+          {meta}
+        </div>
+      ) : null}
     </div>
   );
 }

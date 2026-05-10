@@ -1,0 +1,231 @@
+/* Interaction polish pass: quiet motion and clearer affordances for product UI. */
+:root {
+  --motion-fast: 120ms;
+  --motion-standard: 180ms;
+  --motion-panel: 260ms;
+  --ease-premium: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-item,
+.primary-action,
+.secondary-action,
+.row-action,
+.small-action,
+.icon-button,
+.header-select,
+.panel-link,
+.text-link,
+.search-result,
+.transformer-card,
+.case-card,
+.upload-card,
+.report-card,
+.customer-signal {
+  transition:
+    background-color var(--motion-fast) ease,
+    border-color var(--motion-fast) ease,
+    box-shadow var(--motion-fast) ease,
+    color var(--motion-fast) ease,
+    opacity var(--motion-fast) ease,
+    transform var(--motion-standard) var(--ease-premium);
+}
+
+.nav-item,
+.search-result,
+.transformer-card,
+.case-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.nav-item::before,
+.search-result::before,
+.transformer-card::before,
+.case-card::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 0;
+  width: 2px;
+  border-radius: 999px;
+  background: var(--brand);
+  opacity: 0;
+  transform: scaleY(0.45);
+  transform-origin: center;
+  transition:
+    opacity var(--motion-fast) ease,
+    transform var(--motion-standard) var(--ease-premium);
+}
+
+.nav-item.is-active::before,
+.transformer-card.is-selected::before,
+.case-card.is-selected::before {
+  opacity: 1;
+  transform: scaleY(1);
+}
+
+.nav-item svg,
+.primary-action svg,
+.secondary-action svg,
+.row-action svg,
+.small-action svg,
+.icon-button svg,
+.header-select svg,
+.panel-link svg,
+.text-link svg {
+  flex: 0 0 auto;
+  transition:
+    color var(--motion-fast) ease,
+    opacity var(--motion-fast) ease,
+    transform var(--motion-standard) var(--ease-premium);
+}
+
+.panel-link,
+.text-link {
+  position: relative;
+  isolation: isolate;
+}
+
+.panel-link::after,
+.text-link::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 8px;
+  left: 20px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.42;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition:
+    opacity var(--motion-fast) ease,
+    transform var(--motion-standard) var(--ease-premium);
+}
+
+.text-link::after {
+  bottom: 3px;
+  left: 0;
+}
+
+.panel-link::after {
+  content: none;
+}
+
+.case-action {
+  white-space: nowrap;
+}
+
+.review-action {
+  gap: 6px;
+}
+
+.zone-detail-shift {
+  min-height: 100%;
+  animation: detail-shift-in var(--motion-panel) var(--ease-premium) both;
+}
+
+@keyframes detail-shift-in {
+  from {
+    opacity: 0.58;
+    transform: translateX(16px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-item:hover::before,
+  .search-result:hover::before,
+  .transformer-card:hover::before,
+  .case-card:hover::before {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+
+  .nav-item:hover svg {
+    color: var(--brand);
+    transform: translateX(1px);
+  }
+
+  .primary-action:hover,
+  .row-action:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 18px rgba(27, 24, 21, 0.12);
+  }
+
+  .secondary-action:hover,
+  .small-action:hover,
+  .icon-button:hover,
+  .header-select:hover,
+  .search-result:hover {
+    background: var(--surface-hover);
+    border-color: var(--line-strong);
+  }
+
+  .primary-action:hover svg,
+  .row-action:hover svg,
+  .secondary-action:hover svg,
+  .small-action:hover svg,
+  .panel-link:hover svg,
+  .review-action:hover svg {
+    transform: translateX(3px);
+  }
+
+  .icon-button:hover svg,
+  .header-select:hover svg {
+    transform: translateY(-1px);
+  }
+
+  .panel-link:hover::after,
+  .text-link:hover::after {
+    opacity: 0.72;
+    transform: scaleX(1);
+  }
+
+  .transformer-card:hover,
+  .case-card:hover,
+  .upload-card:hover,
+  .report-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--line-strong);
+    box-shadow: 0 12px 24px rgba(27, 24, 21, 0.07);
+  }
+
+  .customer-signal:hover,
+  .full-panel .data-table tbody tr:hover td {
+    background: rgba(184, 83, 24, 0.035);
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-item,
+  .primary-action,
+  .secondary-action,
+  .row-action,
+  .small-action,
+  .icon-button,
+  .header-select,
+  .panel-link,
+  .text-link,
+  .search-result,
+  .transformer-card,
+  .case-card,
+  .upload-card,
+  .report-card,
+  .customer-signal,
+  .zone-detail-shift,
+  .nav-item::before,
+  .search-result::before,
+  .transformer-card::before,
+  .case-card::before,
+  .panel-link::after,
+  .text-link::after {
+    animation: none;
+    transition: none;
+  }
+}
